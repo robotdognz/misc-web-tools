@@ -22,7 +22,7 @@
         <div class="space-y-4">
             <div>
                 <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Time (minutes)</label>
-                <input type="number" id="time" inputmode="decimal" class="w-full p-4 border border-gray-200 rounded-xl bg-gray-50" value="45">
+                <input type="number" id="time" inputmode="decimal" class="w-full p-4 border border-gray-200 rounded-xl bg-gray-50" value="20">
             </div>
             <label class="block text-xs font-bold text-gray-500 uppercase -mb-3">Pace (min:sec)</label>
             <div class="flex gap-2">
@@ -31,17 +31,39 @@
             </div>
             <div class="bg-blue-600 p-6 rounded-2xl text-center text-white">
                 <span class="text-xs font-bold uppercase opacity-80">Total Distance</span>
-                <div class="text-5xl font-black"><span id="dist">9.00</span><small class="text-lg ml-1">km</small></div>
-                <div id="eq" class="mt-3 text-[10px] bg-blue-700/50 py-1 px-3 rounded-full inline-block">45m / 5:00 = 9.00km</div>
+                <div class="text-5xl font-black"><span id="dist">4.00</span><small class="text-lg ml-1">km</small></div>
+                <div id="eq" class="mt-3 text-[10px] bg-blue-700/50 py-1 px-3 rounded-full inline-block">20m / 5:00 = 4.00km</div>
             </div>
         </div>
     </div>
     <script>
+        const STORAGE_KEY = 'run-calc-values';
+
+        function loadSaved() {
+            try {
+                const data = localStorage.getItem(STORAGE_KEY);
+                return data ? JSON.parse(data) : null;
+            } catch { return null; }
+        }
+
+        function save() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                time: t.value, pMin: m.value, pSec: s.value
+            }));
+        }
+
         const t = document.getElementById('time');
         const m = document.getElementById('pMin');
         const s = document.getElementById('pSec');
         const d = document.getElementById('dist');
         const e = document.getElementById('eq');
+
+        // Restore saved values or use defaults
+        const saved = loadSaved();
+        t.value = saved ? saved.time : '20';
+        m.value = saved ? saved.pMin : '5';
+        s.value = saved ? saved.pSec : '00';
+
         function calc() {
             const time = parseFloat(t.value)||0;
             const pace = (parseFloat(m.value)||0) + ((parseFloat(s.value)||0)/60);
@@ -50,7 +72,10 @@
                 d.textContent = res.toFixed(2);
                 e.textContent = `${time}m / ${m.value}:${s.value.padStart(2,'0')} = ${res.toFixed(2)}km`;
             }
+            save();
         }
+
+        calc();
         [t, m, s].forEach(el => el.addEventListener('input', calc));
     </script>
 </body>
