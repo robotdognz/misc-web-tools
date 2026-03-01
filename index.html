@@ -4,16 +4,50 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Misc Web Tools</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e40af">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icon-192.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body { background-color: #f8fafc; font-family: sans-serif; }
     </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+                var prompt = document.querySelector('.install-prompt');
+                if (prompt) prompt.style.display = 'none';
+            }
+        });
+    </script>
 </head>
 <body class="flex items-center justify-center min-h-screen p-4">
     <div class="w-full max-w-md">
-        <div class="text-center mb-8">
+        <div class="text-center mb-6">
             <h1 class="text-3xl font-bold text-slate-800">Misc Web Tools</h1>
             <p class="text-slate-500 mt-2">A collection of small, handy utilities</p>
+        </div>
+
+        <div class="install-prompt mb-6 p-4 bg-white/70 rounded-xl text-sm text-slate-700 border border-slate-200">
+            <strong>Install as App</strong>
+            <details class="mt-2">
+                <summary class="cursor-pointer text-slate-600 hover:text-slate-800">Android (Chrome)</summary>
+                <ol class="mt-2 ml-4 list-decimal text-slate-600 space-y-1">
+                    <li>Tap the menu icon (three dots) in the top right</li>
+                    <li>Tap "Add to Home screen"</li>
+                    <li>Tap "Add" to confirm</li>
+                </ol>
+            </details>
+            <details class="mt-2">
+                <summary class="cursor-pointer text-slate-600 hover:text-slate-800">iPhone (Safari)</summary>
+                <ol class="mt-2 ml-4 list-decimal text-slate-600 space-y-1">
+                    <li>Tap the Share button (square with arrow) at the bottom</li>
+                    <li>Scroll down and tap "Add to Home Screen"</li>
+                    <li>Tap "Add" in the top right</li>
+                </ol>
+            </details>
         </div>
 
         <div class="space-y-3">
@@ -27,6 +61,18 @@
                 </div>
             </a>
         </div>
+
+        <p class="text-center text-gray-400 text-xs mt-8">
+            Works offline &bull; Add to home screen for best experience
+        </p>
     </div>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(reg => console.log('SW registered', reg.scope))
+                .catch(err => console.log('SW failed:', err));
+        }
+    </script>
 </body>
 </html>
