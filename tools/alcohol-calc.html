@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Alcohol Value Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #f8fafc; font-family: sans-serif; }
+        .drink-card {
+            transition: all 0.3s ease;
+        }
+        .better-value {
+            border: 2px solid #10b981;
+            background-color: #f0fdf4;
+        }
+        .equation-font {
+            font-family: 'Courier New', Courier, monospace;
+        }
+        input { font-size: 16px !important; }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8 text-gray-800">
+    <div class="max-w-3xl mx-auto">
+        <div class="flex items-center justify-between mb-6">
+            <a href="../index.html" class="text-sm text-slate-400 hover:text-slate-600 transition-colors">&larr; All Tools</a>
+            <h1 class="text-2xl font-bold text-center">Alcohol Value Calculator</h1>
+            <div class="w-16"></div>
+        </div>
+        <p class="text-slate-500 text-center mb-6">Compare cost vs. physiological impact.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Drink 1 -->
+            <div id="card1" class="drink-card bg-white p-6 rounded-xl shadow-md border-2 border-transparent">
+                <h2 class="text-xl font-semibold mb-4 text-blue-600 border-b pb-2">Drink 1</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-tight">Price ($)</label>
+                        <input type="number" id="price1" inputmode="decimal" step="0.01" value="15.00" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-tight">Total Volume (ml)</label>
+                        <input type="number" id="vol1" inputmode="numeric" step="1" value="750" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-tight">Alcohol % (ABV)</label>
+                        <input type="number" id="abv1" inputmode="decimal" step="0.1" value="13.5" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                </div>
+
+                <div class="mt-6 p-4 bg-gray-50 rounded-lg space-y-4">
+                    <div>
+                        <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Financial Efficiency</p>
+                        <p id="eq-pure1" class="equation-font text-xs text-gray-700"></p>
+                        <p id="eq-cost1" class="equation-font text-xs text-gray-700 font-bold"></p>
+                    </div>
+                    <div class="pt-3 border-t border-gray-200">
+                        <p class="text-[10px] text-orange-500 font-bold uppercase tracking-wider mb-2">Physiological Impact</p>
+                        <div class="grid grid-cols-2 gap-2 text-center">
+                            <div class="bg-white p-2 rounded shadow-sm border border-gray-100">
+                                <span class="block text-[10px] text-gray-400 font-medium">Dilution Ratio</span>
+                                <span id="dilution1" class="text-sm font-bold text-gray-800">1:0</span>
+                            </div>
+                            <div class="bg-white p-2 rounded shadow-sm border border-gray-100">
+                                <span class="block text-[10px] text-gray-400 font-medium">Intox. Index</span>
+                                <span id="index1" class="text-sm font-bold text-gray-800">0.0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Drink 2 -->
+            <div id="card2" class="drink-card bg-white p-6 rounded-xl shadow-md border-2 border-transparent">
+                <h2 class="text-xl font-semibold mb-4 text-purple-600 border-b pb-2">Drink 2</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-tight">Price ($)</label>
+                        <input type="number" id="price2" inputmode="decimal" step="0.01" value="12.00" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-purple-500 focus:border-purple-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-tight">Total Volume (ml)</label>
+                        <input type="number" id="vol2" inputmode="numeric" step="1" value="2130" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-purple-500 focus:border-purple-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-tight">Alcohol % (ABV)</label>
+                        <input type="number" id="abv2" inputmode="decimal" step="0.1" value="4.0" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-purple-500 focus:border-purple-500">
+                    </div>
+                </div>
+
+                <div class="mt-6 p-4 bg-gray-50 rounded-lg space-y-4">
+                    <div>
+                        <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Financial Efficiency</p>
+                        <p id="eq-pure2" class="equation-font text-xs text-gray-700"></p>
+                        <p id="eq-cost2" class="equation-font text-xs text-gray-700 font-bold"></p>
+                    </div>
+                    <div class="pt-3 border-t border-gray-200">
+                        <p class="text-[10px] text-orange-500 font-bold uppercase tracking-wider mb-2">Physiological Impact</p>
+                        <div class="grid grid-cols-2 gap-2 text-center">
+                            <div class="bg-white p-2 rounded shadow-sm border border-gray-100">
+                                <span class="block text-[10px] text-gray-400 font-medium">Dilution Ratio</span>
+                                <span id="dilution2" class="text-sm font-bold text-gray-800">1:0</span>
+                            </div>
+                            <div class="bg-white p-2 rounded shadow-sm border border-gray-100">
+                                <span class="block text-[10px] text-gray-400 font-medium">Intox. Index</span>
+                                <span id="index2" class="text-sm font-bold text-gray-800">0.0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Box -->
+        <div class="mt-8 bg-white p-6 rounded-xl shadow-lg border-t-4 border-green-500">
+            <div class="text-center">
+                <h3 class="text-xl font-bold text-gray-800 mb-2">The Verdict</h3>
+                <div id="financial-verdict" class="text-lg text-gray-700 mb-4 pb-4 border-b border-gray-100"></div>
+                <div id="physiological-verdict" class="text-sm text-gray-600 italic"></div>
+            </div>
+        </div>
+
+        <!-- Metric Explanation Box -->
+        <div class="mt-8 bg-gray-800 text-white p-6 rounded-xl shadow-lg">
+            <h3 class="text-sm font-bold mb-4 text-blue-400 uppercase tracking-widest text-center">Data Key</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-gray-300">
+                <div class="bg-gray-900 p-3 rounded">
+                    <p class="text-white font-bold mb-1">Dilution Ratio (1:X)</p>
+                    This is the ratio of alcohol to total liquid. A ratio of 1:25 means for every 1ml of alcohol, you are processing 24ml of other fluids. Higher ratios make it harder to reach a high peak BAC because your liver is processing alcohol at a fixed rate while you are still consuming the volume.
+                </div>
+                <div class="bg-gray-900 p-3 rounded">
+                    <p class="text-white font-bold mb-1">Intoxication Index (0-100)</p>
+                    A normalized concentration score. High scores (closer to 100) indicate a high potential for rapid intoxication and "spiking" BAC, as there is less liquid to slow the absorption process.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'alcohol-calc-values';
+
+        function loadSaved() {
+            try {
+                const data = localStorage.getItem(STORAGE_KEY);
+                return data ? JSON.parse(data) : null;
+            } catch { return null; }
+        }
+
+        function save() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                price1: document.getElementById('price1').value,
+                vol1: document.getElementById('vol1').value,
+                abv1: document.getElementById('abv1').value,
+                price2: document.getElementById('price2').value,
+                vol2: document.getElementById('vol2').value,
+                abv2: document.getElementById('abv2').value,
+            }));
+        }
+
+        // Restore saved values
+        const saved = loadSaved();
+        if (saved) {
+            ['price1', 'vol1', 'abv1', 'price2', 'vol2', 'abv2'].forEach(id => {
+                if (saved[id] != null) document.getElementById(id).value = saved[id];
+            });
+        }
+
+        function calculate() {
+            const getVal = (id) => parseFloat(document.getElementById(id).value) || 0;
+
+            const d1 = { p: getVal('price1'), v: getVal('vol1'), a: getVal('abv1') };
+            const d2 = { p: getVal('price2'), v: getVal('vol2'), a: getVal('abv2') };
+
+            const pure1 = d1.v * (d1.a / 100);
+            const pure2 = d2.v * (d2.a / 100);
+
+            const cost1 = pure1 > 0 ? d1.p / pure1 : 0;
+            const cost2 = pure2 > 0 ? d2.p / pure2 : 0;
+
+            // Physiological Math
+            const ratio1Val = pure1 > 0 ? (d1.v / pure1) : 0;
+            const ratio2Val = pure2 > 0 ? (d2.v / pure2) : 0;
+            const ratio1 = ratio1Val.toFixed(1);
+            const ratio2 = ratio2Val.toFixed(1);
+
+            const index1Val = Math.min(100, (d1.a / 40) * 100);
+            const index2Val = Math.min(100, (d2.a / 40) * 100);
+            const index1 = index1Val.toFixed(1);
+            const index2 = index2Val.toFixed(1);
+
+            // Update Drink 1 UI
+            document.getElementById('eq-pure1').innerHTML = `${d1.v}ml &times; ${d1.a}% = ${pure1.toFixed(2)}ml`;
+            document.getElementById('eq-cost1').innerHTML = `$${d1.p.toFixed(2)} &divide; ${pure1.toFixed(2)}ml = $${cost1.toFixed(4)}/ml`;
+            document.getElementById('dilution1').textContent = `1:${ratio1}`;
+            document.getElementById('index1').textContent = index1;
+
+            // Update Drink 2 UI
+            document.getElementById('eq-pure2').innerHTML = `${d2.v}ml &times; ${d2.a}% = ${pure2.toFixed(2)}ml`;
+            document.getElementById('eq-cost2').innerHTML = `$${d2.p.toFixed(2)} &divide; ${pure2.toFixed(2)}ml = $${cost2.toFixed(4)}/ml`;
+            document.getElementById('dilution2').textContent = `1:${ratio2}`;
+            document.getElementById('index2').textContent = index2;
+
+            const card1 = document.getElementById('card1');
+            const card2 = document.getElementById('card2');
+            const financialVerdict = document.getElementById('financial-verdict');
+            const physVerdict = document.getElementById('physiological-verdict');
+
+            card1.classList.remove('better-value');
+            card2.classList.remove('better-value');
+
+            if (cost1 > 0 && cost2 > 0) {
+                // Financial Section
+                if (Math.abs(cost1 - cost2) < 0.00001) {
+                    financialVerdict.textContent = "They are exactly the same financial value.";
+                } else if (cost1 < cost2) {
+                    card1.classList.add('better-value');
+                    const savings = (((cost2 - cost1) / cost2) * 100).toFixed(1);
+                    financialVerdict.innerHTML = `<span class="text-green-600 font-bold">Drink 1 is the better deal.</span><br>It is ${savings}% cheaper per unit of alcohol.`;
+                } else {
+                    card2.classList.add('better-value');
+                    const savings = (((cost1 - cost2) / cost1) * 100).toFixed(1);
+                    financialVerdict.innerHTML = `<span class="text-green-600 font-bold">Drink 2 is the better deal.</span><br>It is ${savings}% cheaper per unit of alcohol.`;
+                }
+
+                // Physiological Section
+                const indexDiff = Math.abs(index1Val - index2Val);
+                const potent = index1Val > index2Val ? "Drink 1" : "Drink 2";
+                const diluted = index1Val > index2Val ? "Drink 2" : "Drink 1";
+                const rPotent = index1Val > index2Val ? ratio1 : ratio2;
+                const rDiluted = index1Val > index2Val ? ratio2 : ratio1;
+
+                let physText = "";
+                if (indexDiff < 2) {
+                    physText = "Both drinks have similar intoxication potential based on concentration.";
+                } else {
+                    physText = `Physiologically, <b>${potent}</b> is far more potent. With a dilution ratio of 1:${rPotent}, it will spike BAC significantly faster than <b>${diluted}</b> (1:${rDiluted}). Because your liver metabolizes at a constant rate, it is much harder to reach high intoxication levels with ${diluted} regardless of total alcohol content.`;
+                }
+                physVerdict.innerHTML = physText;
+
+            } else {
+                financialVerdict.textContent = "Enter valid numbers to see the verdict.";
+                physVerdict.textContent = "";
+            }
+
+            save();
+        }
+
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('input', calculate);
+        });
+
+        window.onload = calculate;
+    </script>
+</body>
+</html>
